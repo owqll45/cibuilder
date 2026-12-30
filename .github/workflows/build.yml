@@ -101,8 +101,6 @@ jobs:
           # disable the risky QCOM/Meta vendor drivers, match device vermagic
           cp $GITHUB_WORKSPACE/device_defconfig common/arch/arm64/configs/gki_defconfig
           sed -i -e 's/^CONFIG_QCA_CLD_WLAN=m$/# CONFIG_QCA_CLD_WLAN is not set/' \
-              -e 's/^CONFIG_OCULUS=y$/# CONFIG_OCULUS is not set/' \
-              -e 's/^CONFIG_META=y$/# CONFIG_META is not set/' \
               -e 's/^CONFIG_QCOM_KGSL=m$/# CONFIG_QCOM_KGSL is not set/' \
               common/arch/arm64/configs/gki_defconfig
           sed -i '/CONFIG_KASAN/d; /CONFIG_KSU/d; /CONFIG_LOCALVERSION/d' common/arch/arm64/configs/gki_defconfig
