@@ -46,7 +46,7 @@ jobs:
           # 1) Oculus Quest 3 kernel source (切换到指定的 commit bbb8e0c)
           ( git clone --depth=1 -b oculus-quest3-kernel-master \
               https://github.com/facebookincubator/oculus-linux-kernel.git common \
-            && git -C common fetch --depth=1 origin bbb8e0cff7f048bdf011ab3e7fd686886879d80f \
+            && git -C common fetch --depth=1 origin 68d9bc7a4b905ebe1da6ff706206949c2ab827f3 \
             && git -C common checkout FETCH_HEAD ) &
           P_OCULUS=$!
           # 2) clang 14 prebuilt (sparse + git lfs pull to materialize the real binaries)
@@ -109,7 +109,7 @@ jobs:
           echo '# CONFIG_KASAN is not set' >> common/arch/arm64/configs/gki_defconfig
           echo 'CONFIG_KSU=m' >> common/arch/arm64/configs/gki_defconfig
           # 修改 LOCALVERSION 以匹配你的设备
-          echo 'CONFIG_LOCALVERSION="-g55be3759aea4"' >> common/arch/arm64/configs/gki_defconfig
+          echo 'CONFIG_LOCALVERSION="-g74b2e12baa96"' >> common/arch/arm64/configs/gki_defconfig
           echo '# CONFIG_LOCALVERSION_AUTO is not set' >> common/arch/arm64/configs/gki_defconfig
           sed -i 's/echo "+"/echo ""/g' common/scripts/setlocalversion
 
