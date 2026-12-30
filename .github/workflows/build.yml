@@ -63,7 +63,7 @@ jobs:
           # 4) Build dependencies (git-lfs already installed above)
           ( sudo apt-get update && sudo apt-get install -y git gnupg flex bison build-essential \
               zip curl zlib1g-dev libc6-dev-i386 libncurses-dev libgl1-mesa-dev libxml2-utils \
-              xsltproc unzip python3 device-tree-compiler llvm-15 \
+              xsltproc unzip python3 device-tree-compiler \
               libelf-dev libssl-dev bc cpio dwarves ) &
           P_APT=$!
 
@@ -130,7 +130,7 @@ jobs:
 
           mkdir -p output
           cp KernelSU/kernel/kernelsu.ko output/kernelsu.ko
-          llvm-strip-15 -d output/kernelsu.ko || true
+          llvm-strip -d output/kernelsu.ko || true
           ls -la output/
 
       - name: Upload kernelsu.ko
